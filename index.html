@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดวงตาพยากรณ์</title>
+
+    <!-- link favicon -->
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+    <!-- link css -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- link font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@200;300;400;500;600;700&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- link font-awesome -->
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css' integrity='sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==' crossorigin='anonymous'/>
+
+</head>
+<body>
+    <header class="navbar" id="hero">
+        <div class="navbar-container">
+            <div class="nav-left">
+                <i class="fas fa-bars"></i>
+                <h1 class="logo-name">ดวงตาพยากรณ์</h1>
+            </div>
+            <div class="nav-center">
+                <img class="navbar-logo" src="img/logo.png" alt="">
+            </div>
+            <div class="nav-right">
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </header>
+    <div class="search-bar">
+        <input type="text" placeholder="พิมพ์คำค้นหา...">
+        <button>ค้นหา</button>
+    </div>
+    <div class="menu-bar">
+        <div class="close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <ul>
+            <li>
+                <i class="fa-solid fa-house"></i>
+                <a href="#hero">หน้าแรก</a>
+            </li>
+            <li>
+                <i class="fa-solid fa-book-open"></i>
+                <a href="#predict">หมวดดูดวง</a></li>
+            <li>
+                <i class="fa-solid fa-diamond"></i>
+                <a href="#tarot">ดูไพ่ทาโรต์</a>
+            </li>
+            <li>
+                <i class="fa-solid fa-star"></i>
+                <a href="#enhance">เคล็ดลับเสริมดวง</a>
+            </li>
+            <li>
+                <i class="fa-solid fa-web-awesome"></i>
+                <a href="#contact">ติดต่อเรา</a>
+            </li>
+        </ul>
+    </div>
+    <!-- navbar -->
+
+    <section class="hero-section">
+        <div class="hero-container">
+            <img src="img/hero_photo.png" alt="">
+            <div class="center_container">
+                <img src="img/hero_icon.png" alt="">
+                <a href="#predict"><button class="hero-button">ทำนายดวงชะตา</button></a>
+            </div>
+        </div>
+    </section>
+    <!-- hero section -->
+
+    <section class="alert-section">
+        <img src="img/hand_drop_card.png" alt="">
+        <div class="alert-box">
+            <div class="inside-border">
+                <h1>คำเตือน</h1>
+                <p>เว็บไซต์นี้จัดทำขึ้นเพื่อความบันเทิงเท่านั้น คำบรรยายและ<br>
+เนื้อหาทั้งหมด ไม่ควรนำไปใช้ในการตัดสินใจเรื่องสำคัญ<br> และเว็บไซต์นี้จะไม่รับผิดชอบต่อความเสียหายใด ๆ ที่อาจเกิดขึ้น<br>
+จากการนำข้อมูลไปใช้</p>
+            </div>
+        </div>
+    </section>
+    <!-- alert-section -->
+
+    <section class="predict-section" id="predict">
+        <div class="predict-head">
+            <h1>ทำนายอนาคต</h1>
+        </div>
+        <div class="pick-content-box">
+            <div class="pick-content-icon">
+                <div class="group group1" id="pick-content-group">
+                    <img src="img/sun_icon.png" alt="">
+                    <h1>รายวัน</h1>
+                </div>
+                <div class="group group2" id="pick-content-group">
+                    <img src="img/paper_icon.png" alt="">
+                    <h1>รายเดือน</h1>
+                </div>
+                <div class="group group3 active" id="pick-content-group">
+                    <img src="img/horoscope_icon.png" alt="">
+                    <h1>ราศี</h1>
+                </div>
+                <div class="group group4" id="pick-content-group">
+                    <img src="img/book_icon.png" alt="">
+                    <h1>ประจำวันเกิด</h1>
+                </div>
+                <div class="group group5" id="pick-content-group">
+                    <img src="img/couple_icon.png" alt="">
+                    <h1>คู่แห่งโชคชะตา</h1>
+                </div>  
+            </div>
+        </div>
+
+        <div class="content-zodiac">
+            <div class="loading-overlay" id="loadingOverlay">
+                <i class="fas fa-spinner fa-spin loading-icon"></i>
+            </div>
+            <div class="result-content" id="resultContent">
+                <i class="fa-solid fa-xmark" id="closePopup"></i>
+                <h1>ผลการทำนาย</h1>
+                <span>วันนี้เต็มไปด้วยพลังหลากหลายที่ไหลเวียนรอบตัวคุณ ตอนเช้าอาจเริ่มต้นด้วยความรู้สึกสดใส มีแรงบันดาลใจอยากทำอะไรใหม่ๆ แต่ก็อาจมีเรื่องเล็กๆ น้อยๆ มาสะกิดใจ ทำให้ต้องจัดการหลายอย่างพร้อมกัน ความคิดสร้างสรรค์ของคุณวันนี้ทำงานดีมาก ถ้าได้ใช้เวลาจดจ่อกับงานหรือสิ่งที่คุณสนใจ อาจได้ไอเดียดีๆ ที่พัฒนาเป็นผลงานจริงได้ในอนาคต
+ช่วงสายถึงเที่ยง อาจมีการสื่อสารหรือการเจรจาที่สำคัญเกิดขึ้น บางครั้งคำพูดของคนรอบข้างอาจทำให้คุณรู้สึกท้าทาย แต่ก็เป็นโอกาสให้คุณได้แสดงความคิดและความมั่นใจ ระวังเพียงเล็กน้อยเรื่องอารมณ์ อย่าตอบโต้เร็วเกินไป เพราะถ้าฟังให้ครบ คุณอาจพบว่าเรื่องที่กังวลไม่ได้น่ากลัวอย่างที่คิด
+ช่วงบ่ายอาจมีเรื่องให้เหนื่อยหรือวุ่นวายจนรู้สึกอยากพักบ้าง บางคนอาจมีปัญหาเล็กๆ เกี่ยวกับเอกสาร งานที่ค้าง หรือการนัดหมายที่ต้องเลื่อน แต่ถ้าคุณค่อยๆ จัดการทีละเรื่อง ทุกอย่างจะคลี่คลายไปได้เอง ช่วงนี้เหมาะกับการทบทวนสิ่งที่ทำมาแล้วและวางแผนต่อไปมากกว่าการเริ่มต้นสิ่งใหม่
+ตกเย็นบรรยากาศรอบตัวจะผ่อนคลายขึ้น คุณอาจได้รับข่าวดีเล็กๆ จากคนใกล้ชิด หรือได้พูดคุยกับใครบางคนที่ทำให้ยิ้มได้ บางคนอาจเจอความบังเอิญน่ารักๆ เช่น เพลงที่คิดถึงเปิดขึ้นมาเอง หรือเจอเพื่อนเก่าที่ไม่ได้เจอกันนาน
+ก่อนนอน ลองใช้เวลาสงบๆ ทำสิ่งที่ผ่อนคลายใจ อาจจะอ่านหนังสือ ฟังเพลงเบาๆ หรือทบทวนสิ่งดีๆ ที่เกิดขึ้นวันนี้ จะช่วยให้คุณหลับสบายและพร้อมเผชิญหน้ากับวันพรุ่งนี้</span>
+            </div>
+
+            <div class="pick-zodiac">
+                <h1>เลือกราศีของคุณ</h1>
+                <div class="zodiac-container">
+                    <div class="zodiac-row1">
+                        <div class="zodiac zodiac1">
+                            <img src="img/zodiac_aries.png" alt="">
+                            <h1>ราศีเมษ</h1>
+                        </div>
+                        <div class="zodiac zodiac2">
+                            <img src="img/zodiac_taurus.png" alt="">
+                            <h1>ราศีพฤษภ</h1>
+                        </div>
+                        <div class="zodiac zodiac3">
+                            <img src="img/zodiac_gemini.png" alt="">
+                            <h1>ราศีเมถุน</h1>
+                        </div>
+                        <div class="zodiac zodiac4">
+                            <img src="img/zodiac_cancer.png" alt="">
+                            <h1>ราศีกรกฎ</h1>
+                        </div>
+                        <div class="zodiac zodiac5">
+                            <img src="img/zodiac_leo.png" alt="">
+                            <h1>ราศีสิงห์</h1>
+                        </div>
+                        <div class="zodiac zodiac6">
+                            <img src="img/zodiac_virgo.png" alt="">
+                            <h1>ราศีกันย์</h1>
+                        </div>
+                    </div>
+                    <!-- row 1 -->
+
+                    <div class="zodiac-row2">
+                        <div class="zodiac zodiac7">
+                            <img src="img/zodiac_libra.png" alt="">
+                            <h1>ราศีตุลย์</h1>
+                        </div>
+                        <div class="zodiac zodiac8">
+                            <img src="img/zodiac_scorpio.png" alt="">
+                            <h1>ราศีพิจิก</h1>
+                        </div>
+                        <div class="zodiac zodiac9">
+                            <img src="img/zodiac_sagittarius.png" alt="">
+                            <h1>ราศีธนู</h1>
+                        </div>
+                        <div class="zodiac zodiac10">
+                            <img src="img/zodiac_capricorn.png" alt="">
+                            <h1>ราศีมังกร</h1>
+                        </div>
+                        <div class="zodiac zodiac11">
+                            <img src="img/zodiac_aquarius.png" alt="">
+                            <h1>ราศีกุมภ์</h1>
+                        </div>
+                        <div class="zodiac zodiac12">
+                            <img src="img/zodiac_pisces.png" alt="">
+                            <h1>ราศีมีน</h1>
+                        </div>
+                    </div>
+                    <!-- row 2 -->
+                </div>
+                <!-- pick zodiac container -->
+
+                <hr class="top">
+                <div class="input-detail-container">
+                    <div class="detail-box-left">
+                        <div class="date">
+                            <h1>วัน/เดือน/ปีเกิด</h1>
+                            <input type="date" id="date" name="date">
+                            <label class="all-label" for="date">เลือกวันที่</label>
+                        </div>
+                    </div>
+                    <!-- box left -->
+
+                    <div class="detail-box-center">
+                        <hr class="center-left">
+                        <div class="birth-time">
+                            <h1>เวลาเกิด</h1>
+                            <input type="time" id="time" name="time" value="00:00" step="60">
+                            <label class="all-label" for="time">เลือกเวลา</label>
+                        </div>
+                        <hr class="center-right">
+                    </div>
+                    <!-- box center -->
+
+                    <div class="detail-box-right">
+                        <div class="sex">
+                            <h1>เพศกำเนิด</h1>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="option" value="1">
+                                    <span class="radio-btn"></span>
+                                    <span class="radio-text">เพศชาย</span>
+                                </label>
+
+                                <label class="radio-label">
+                                    <input type="radio" name="option" value="2">
+                                    <span class="radio-btn"></span>
+                                    <span class="radio-text">เพศหญิง</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- box right -->
+                </div>
+                <hr class="bottom">
+                <!-- input detail container -->
+
+                <div class="checkbox-container">
+                    <h1>เลือกหมวดคำทำนาย</h1>
+                    <div class="checkbox-allcolumn">
+                        <div class="check-box-left">
+                            <label class="checkbox">
+                                <input type="checkbox" name="predict" value="">
+                                <span class="checkmark"></span>
+                                <span class="check-text">ความรัก</span>
+                            </label>
+
+                            <label class="checkbox">
+                                <input type="checkbox" name="predict" value="">
+                                <span class="checkmark"></span>
+                                <span class="check-text">การเงิน</span>
+                            </label>
+                        </div>
+
+                        <div class="check-box-center">
+                            <label class="checkbox">
+                                <input type="checkbox" name="predict" value="">
+                                <span class="checkmark"></span>
+                                <span class="check-text">การงาน</span>
+                            </label>
+
+                            <label class="checkbox">
+                                <input type="checkbox" name="predict" value="">
+                                <span class="checkmark"></span>
+                                <span class="check-text">โชคลาภ</span>
+                            </label>
+                        </div>
+
+                        <div class="check-box-right">
+                            <label class="checkbox">
+                                <input type="checkbox" name="predict" value="">
+                                <span class="checkmark"></span>
+                                <span class="check-text">มิตรสหาย</span>
+                            </label>
+
+                            <label class="checkbox">
+                                <input type="checkbox" name="predict" value="">
+                                <span class="checkmark"></span>
+                                <span class="check-text">การเรียน</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="start-predict-btn">เริ่มทำนาย</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- predict section end -->
+
+    <section class="tarot-section" id="tarot">
+        <div class="tarot-head">
+            <h1>ดูไพ่ทาโรต์</h1>
+        </div>
+        <div class="card-collection">
+            <div class="card135">
+                <button class="pick-card-135">1 ใบ</button>
+                <button class="pick-card-135 active">3 ใบ</button>
+                <button class="pick-card-135">5 ใบ</button>
+            </div>
+            <div class="all-card-container">
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+                <div class="card-image">
+                    <img src="img/card_back.png" alt="">
+                    <div class="plus-card"><i class="fa-solid fa-plus"></i></div>
+                    <div class="number-picking">
+                        <div class="picking-num"><h1>1</h1></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pick-card">
+            <div class="no-card-container" id="set1">
+                <div class="card card1"></div>
+            </div>
+            <div class="no-card-container active" id="set2">
+
+                <div class="card card1"></div>
+                <div class="card card1"></div>
+                <div class="card card1"></div>
+            </div>
+            <div class="no-card-container" id="set3">
+                <div class="card card1"></div>
+                <div class="card card1"></div>
+                <div class="card card1"></div>
+                <div class="card card1"></div>
+                <div class="card card1"></div>
+            </div>
+            <div class="start-container">
+                <i class="fa-solid fa-hand-sparkles"></i>
+                <h1>เริ่มดูไพ่</h1>
+                <i class="fa-solid fa-hand-sparkles fa-flip-horizontal"></i>
+            </div>
+            <div class="refresh">
+                <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+        </div>
+        <div class="bottom-pick-card"></div>
+    </section>
+    <!-- tarot section end -->
+
+    <section class="enhance-luck-section" id="enhance">
+        <div class="pattern"></div>
+        <h1>เสริมดวงประจำวันนี้</h1>
+        <div class="luck-card-container1 active">
+            <div class="luck-card luck-card1">
+                <h1>สีฟ้าอ่อน</h1>
+                <div class="title">
+                    <h1>สีประจำวัน</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>พลังของสีฟ้า<br>เติมความสงบใจ<br>ความคิดชัดเจน<br>ช่วยให้การสื่อสารราบรื่น</h1>
+                </div>
+            </div>
+
+            <div class="luck-card luck-card2">
+                <h1>7, 11, 23</h1>
+                <div class="title">
+                    <h1>เลขมงคล</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>เลขนี้จะดึงดูดแต่พลังด้านดี<br>โชคลาภวิ่งเข้าหา<br>เงินทองไหลมาเทมา<br>อภิมหาร่ำรวย</h1>
+                </div>
+            </div>
+
+            <div class="luck-card luck-card3">
+                <h1>09:30-11:30</h1>
+                <div class="title">
+                    <h1>เวลามงคล</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>ช่วงเวลานี้พลังงานดี<br>มีโอกาสใหม่มาเยือน<br>การงานไม่คลาดเคลื่อน<br>เพื่อนร่วมงานอารมณ์ดี</h1>
+                </div>
+            </div>
+
+            <div class="luck-card luck-card4">
+                <h1>เหรียญบาท หรือ<br>เครื่องประดับเงิน</h1>
+                <div class="title">
+                    <h1>ของเสริมโชค</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>พกของเหล่านี้ติดตัว<br>ชีวิตราบรื่น เงินทองไหลมา<br>เสริมโชคลาภและความมั่นใจ</h1>
+                </div>
+            </div>
+        </div>
+        <div class="luck-card-container2">
+            <div class="luck-card luck-card5">
+                <h1>ระวังลืมของสำคัญ<br>ไว้ที่บ้าน</h1>
+                <div class="title">
+                    <h1>เรื่องที่ควรระวัง</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>อย่าลืมเช็คของ กระเป๋า กุญแจ เตรียมให้พร้อมก่อนออกจากบ้าน แล้วชีวิตทั้งวันจะราบรื่นดี<br></h1>
+                </div>
+            </div>
+            <div class="luck-card luck-card6">
+                <h1>ทำงานบ้าน</h1>
+                <div class="title">
+                    <h1>กิจกรรมที่ควรทำ</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>เช็ดถูบ้านให้สะอาด ฝุ่นผงหายไป จิตใจแจ่มใส บ้านช่องน่าอยู่<br>พวกเราสบายอกสบายใจ</h1>
+                </div>
+            </div>
+            <div class="luck-card luck-card7">
+                <h1>อย่าตัดสินใจ<br>ลงทุนใหญ่</h1>
+                <div class="title">
+                    <h1>กิจกรรมที่ไม่ควรทำ</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>ใจอย่าลงทุนเพียงเพราะหวัง รอให้ดวงดาวเปิดทางอีกครั้ง วันพรุ่งนี้อาจเหมาะกว่าเดิม</h1>
+                </div>
+            </div>
+            <div class="luck-card luck-card8">
+                <h1>กลิ่นดอกไม้</h1>
+                <div class="title">
+                    <h1>น้ำหอมประจำวัน</h1>
+                </div>
+                <div class="card-detail">
+                    <h1>กลิ่นดอกไม้หอมละมุน<br>เติมความอ่อนโยนและ<br>เสน่ห์อันอ่อนหวาน<br>สร้างความประทับใจให้ทุกคน</h1>
+                </div>
+            </div>
+        </div>
+        <div class="luck-card-btn-slide">
+            <div onclick="selectSet(0)" class="btn active"></div>
+            <div onclick="selectSet(1) " class="btn"></div>
+        </div>
+    </section>
+    <!-- enhance luck section end -->
+
+    <section class="contact-section" id="contact">
+        <div class="pattern"></div>
+        <div class="contact-header-container">
+            <img src="img/line_separater_left.png">
+            <h1>ติดต่อ</h1>
+            <img src="img/line_separater_right.png" alt="">
+        </div>
+
+        <div class="name-card-container">
+            <div class="photo photo1 active">
+                <img src="img/kaiwhan_photo.png" alt="">
+            </div>
+            <div class="photo photo2">
+                <img src="img/card_back.png" alt="">
+            </div>
+            <div class="name-card">
+                <div class="inner-border content-set active" id="set1">
+                    <h1>แม่หมอ “ไข่หวาน”</h1>
+                    <span>ช่องทางการติดต่อ:</span>
+                    <div class="contact-box">
+                        <div class="contact contact-line">
+                            <i class="fa-brands fa-line"></i>
+                            <span>@แม่หมอไข่หวาน</span>
+                        </div>
+                        <div class="contact contact-instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>@ดูดวงกับแม่หมอไข่หวาน</span>
+                        </div>
+                        <div class="contact contact-facebook">
+                            <i class="fa-brands fa-square-facebook"></i>
+                            <span>เพจแม่หมอไข่หวานพยากรณ์</span>
+                        </div>
+                        <div class="contact contact-tel">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>098-123-4567</span>
+                        </div>
+                        <div class="shop">
+                            <a href="https://www.google.com/maps/place/Silpakorn+University,+Phetchaburi+IT+Campus/@12.6475636,99.8624987,17z/data=!3m1!4b1!4m6!3m5!1s0x30fcffa2ece6370b:0xfd3165c98fb66e24!8m2!3d12.6475584!4d99.8650736!16s%2Fg%2F1hdz7jf67?entry=ttu&g_ep=EgoyMDI1MDkxNC4wIKXMDSoASAFQAw%3D%3D" class="shop-btn">
+                                <i class="fa-solid fa-store"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inner-border content-set" id="set2">
+                    <h1>ประสบการณ์มากกว่า<br>15 ปีเต็ม</h1>
+                    <span>กับลูกค้ามากกว่า 50,000 เคสทั่วโลก!</span>
+                    <div class="contact-box">
+                        <article>
+                            แม่หมอทำงานด้านการดูดวงและพลังงานจักรวาลมากว่า 15 ปีเต็ม ผ่านการดูดวงให้ลูกค้ามาแล้วนับไม่ถ้วน ทั้งดารา คนดัง นักธุรกิจ และคนธรรมดาที่อยากเสริมพลังชีวิตกว่า 30,000 เคส!
+                            ด้วยความแม่นยำระดับปรมาจารย์ เคยทำนายถูกตั้งแต่เหตุการณ์เล็กๆ อย่างการเจอของหาย ไปจนถึงการพลิกชีวิตลูกค้าให้ประสบความสำเร็จในทุกๆ ด้าน
+                        </article>
+                    </div>
+                   
+                    <div class="watch-more-btn">
+                        <span>ทำความรู้จักแม่หมอ</span>
+                        <i class="fa-solid fa-caret-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-footer-container">
+            <img src="img/line_separater.png" alt="">
+        </div>
+    </section>
+    <!-- contact section end -->
+
+    <section class="footer-section">
+        <div class="footer-logo-container">
+            <img src="img/big-logo.png" alt="">
+        </div>
+        <div class="footer-top-container">
+            <h1>พร้อมหรือยัง...ให้ดวงช่วยเลือกเส้นทางชีวิตคุณ?</h1>
+            <span>อัปเดตคำทำนายใหม่ ๆ พร้อมทริคเสริมดวงที่คุณห้ามพลาด</span>
+            <div class="email-input">
+                <input type="email" placeholder="กรอกที่อยู่อีเมลของคุณ">
+                <button type="submit">ยืนยัน</button>
+            </div>
+        </div>
+
+        <div class="footer-middle-container">
+            <div class="link-container">
+                <h1>ดวงตาพยากรณ์</h1>
+                <a href="#">หน้าแรก</a>
+                <a href="#">หมวดดูดวง</a>
+                <a href="#">ดูไพ่ทาโรต์</a>
+                <a href="#">เคล็ดลับสริมดวง</a>
+                <a href="#">ติดต่อเรา</a>
+            </div>
+            <div class="social-contact-container">
+                <h1>ช่องทางการติดตามข่าวสาร</h1>
+                <div class="icon-container">
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom-container">
+            <i class="fa-regular fa-copyright"></i>
+            <span>2025 ดวงตาพยากรณ์ สงวนลิขสิทธิ์ </span>
+            <a href="#hero"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </section>
+
+<script src="script.js"></script>
+<!-- link javascript  -->
+</body>
+</html>
